@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DecisionFlow - Smart Decision Making Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header__content">
+                <div class="logo">
+                    <h2>DecisionFlow</h2>
+                </div>
+                <div class="header__actions">
+                    <button class="btn btn--outline theme-toggle" id="themeToggle">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Application Container -->
+    <main class="main-container">
+        <!-- Landing Page -->
+        <section class="page landing-page active" id="landingPage">
+            <div class="container">
+                <div class="hero">
+                    <div class="hero__content">
+                        <h1 class="hero__title">Make Better Decisions with Confidence</h1>
+                        <p class="hero__description">
+                            Our intelligent decision-making tool guides you through personalized questions 
+                            to help you make informed choices with clarity and confidence.
+                        </p>
+                        <div class="hero__actions">
+                            <button class="btn btn--primary btn--lg" id="startDecisionBtn">
+                                Make a Decision
+                            </button>
+                        </div>
+                    </div>
+                    <div class="hero__features">
+                        <div class="feature-grid">
+                            <div class="feature-card">
+                                <div class="feature-icon">🎯</div>
+                                <h3>Smart Categorization</h3>
+                                <p>Automatically categorizes your decisions and asks relevant questions</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">📊</div>
+                                <h3>Visual Flow</h3>
+                                <p>See your decision path with interactive flowcharts and clear reasoning</p>
+                            </div>
+                            <div class="feature-card">
+                                <div class="feature-icon">⚡</div>
+                                <h3>Instant Results</h3>
+                                <p>Get personalized recommendations based on your specific situation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Decision Input Page -->
+        <section class="page input-page hidden" id="inputPage">
+            <div class="container">
+                <div class="input-section">
+                    <div class="section-header">
+                        <h2>What decision are you trying to make?</h2>
+                        <p>Describe your decision in your own words. We'll help you think it through.</p>
+                    </div>
+                    
+                    <div class="decision-input">
+                        <div class="input-group">
+                            <input 
+                                type="text" 
+                                class="form-control decision-input__field" 
+                                id="decisionInput"
+                                placeholder="e.g., Should I buy this expensive purse?"
+                                maxlength="200"
+                            >
+                            <button class="btn btn--primary" id="analyzeDecisionBtn">
+                                Analyze Decision
+                            </button>
+                        </div>
+                        <div class="input-suggestions">
+                            <p class="suggestions-label">Popular decisions:</p>
+                            <div class="suggestion-chips" id="suggestionChips">
+                                <!-- Suggestion chips will be populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detected-category hidden" id="detectedCategory">
+                        <div class="category-card">
+                            <div class="category-icon" id="categoryIcon"></div>
+                            <div class="category-info">
+                                <h4 id="categoryName">Category Detected</h4>
+                                <p id="categoryDescription">We've identified this as a shopping decision</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Question Flow Page -->
+        <section class="page questions-page hidden" id="questionsPage">
+            <div class="container">
+                <div class="questions-section">
+                    <div class="progress-header">
+                        <div class="progress-info">
+                            <h3>Decision Analysis</h3>
+                            <p class="question-counter">
+                                Question <span id="currentQuestion">1</span> of <span id="totalQuestions">5</span>
+                            </p>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                    </div>
+
+                    <div class="question-container" id="questionContainer">
+                        <!-- Questions will be dynamically populated -->
+                    </div>
+
+                    <div class="question-navigation">
+                        <button class="btn btn--outline" id="prevQuestionBtn" disabled>
+                            Previous
+                        </button>
+                        <button class="btn btn--primary" id="nextQuestionBtn" disabled>
+                            Next Question
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Page -->
+        <section class="page results-page hidden" id="resultsPage">
+            <div class="container">
+                <div class="results-section">
+                    <div class="results-header">
+                        <h2>Your Decision Analysis</h2>
+                        <p>Based on your responses, here's our recommendation:</p>
+                    </div>
+
+                    <div class="recommendation-card" id="recommendationCard">
+                        <div class="recommendation-content">
+                            <div class="recommendation-icon" id="recommendationIcon">✅</div>
+                            <div class="recommendation-text">
+                                <h3 id="recommendationTitle">Go for it!</h3>
+                                <p id="recommendationDescription">All indicators suggest this is a great decision for you.</p>
+                            </div>
+                            <div class="confidence-score">
+                                <div class="score-label">Confidence</div>
+                                <div class="score-value" id="confidenceScore">85%</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="decision-flowchart">
+                        <h4>Your Decision Journey</h4>
+                        <div class="flowchart-container" id="flowchartContainer">
+                            <!-- Flowchart will be generated here -->
+                        </div>
+                    </div>
+
+                    <div class="results-actions">
+                        <button class="btn btn--outline" id="shareDecisionBtn">
+                            Share Result
+                        </button>
+                        <button class="btn btn--primary" id="newDecisionBtn">
+                            Make Another Decision
+                        </button>
+                    </div>
+
+                    <div class="decision-summary">
+                        <h4>Response Summary</h4>
+                        <div class="summary-grid" id="summaryGrid">
+                            <!-- Summary will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Notification Toast -->
+    <div class="toast hidden" id="toast">
+        <div class="toast-content">
+            <span class="toast-message" id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
